@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾看·播放列表管理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 50A40 30 0 0 1 90 50A40 30 0 0 1 10 50Z'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23fff'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3Ccircle cx='53' cy='47' r='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#07090d; --win:#12151c; --win2:#161a22; --win3:#1e232e;
+    --line:#252b36; --line2:#333b49; --txt:#dce2ec; --dim:#79818f;
+    --a1:#6c5ce7; --a2:#00cec9; --warn:#e17055;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--txt);background:
+    radial-gradient(900px 460px at 80% -10%,rgba(108,92,231,.22),transparent 60%),
+    radial-gradient(700px 380px at 0% 110%,rgba(0,206,201,.10),transparent 55%),var(--bg);
+    display:flex;flex-direction:column;
+  }
+  .app{margin:auto;width:100%;max-width:1240px;padding:16px;display:flex;flex-direction:column;gap:14px}
+
+  .titlebar{
+    display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;
+    background:var(--win2);border:1px solid var(--line);border-radius:10px;flex-wrap:wrap;
+  }
+  .tb-logo{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;white-space:nowrap}
+  .tb-logo .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2))}
+  .tb-title{flex:1;min-width:120px;font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-btn{
+    height:28px;padding:0 11px;display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+    background:var(--win3);border:1px solid var(--line);border-radius:7px;
+    color:var(--dim);font-size:12px;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .tb-btn:hover{color:var(--txt);border-color:var(--line2)}
+  .tb-btn.primary{color:#fff;background:linear-gradient(135deg,var(--a1),#8e7cf3);border-color:transparent}
+  .tb-btn.mini{height:24px;padding:0 8px;font-size:11px}
+
+  .main{display:flex;gap:14px;min-height:0}
+  @media(max-width:960px){.main{flex-direction:column}}
+
+  .panel{background:var(--win);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .panel h2{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .panel h2 .badge{font-size:10px;color:var(--a2);font-weight:600;background:rgba(0,206,201,.1);padding:2px 7px;border-radius:99px}
+  .form-left{width:330px;flex-shrink:0}
+  @media(max-width:960px){.form-left{width:100%}}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:11.5px;color:var(--dim);margin-bottom:5px}
+  .field input,.field textarea{
+    width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;
+    color:var(--txt);padding:9px 11px;font-size:12.5px;outline:none;transition:.2s;font-family:inherit;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--a1)}
+  .field textarea{min-height:64px;resize:vertical}
+  .field .hint{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.7}
+  .btn-row{display:flex;gap:8px;margin-top:4px}
+  .btn{
+    flex:1;background:linear-gradient(135deg,var(--a1),#8e7cf3);color:#fff;border:0;border-radius:8px;
+    padding:9px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.2s;
+  }
+  .btn:hover{transform:translateY(-1px);opacity:.9}
+  .btn.ghost{background:var(--win3);border:1px solid var(--line);color:var(--txt)}
+
+  .panel-right{flex:1;min-width:0;display:flex;flex-direction:column}
+  .group-head{
+    display:flex;align-items:center;gap:8px;padding:9px 11px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;margin-bottom:11px;
+    flex-wrap:wrap;
+  }
+  .group-head select,.group-head input{
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;
+    color:var(--txt);padding:6px 9px;font-size:12px;outline:none;
+  }
+  .group-head select{max-width:140px}
+  .group-head input{flex:1;min-width:120px}
+
+  .table-wrap{flex:1;overflow:auto;max-height:calc(100vh - 330px);border:1px solid var(--line);border-radius:8px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  thead th{
+    position:sticky;top:0;background:var(--win2);padding:9px 11px;text-align:left;
+    font-size:11px;color:var(--dim);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1;
+  }
+  tbody td{padding:8px 11px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+  tbody tr:hover{background:rgba(255,255,255,.03)}
+  tbody tr.editing{background:rgba(108,92,231,.12)}
+  .pos-cell{width:56px;text-align:center}
+  .pos-cell input{
+    width:46px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5px;
+    color:var(--txt);padding:3px 4px;font-size:11px;text-align:center;outline:none;
+    font-variant-numeric:tabular-nums;transition:.15s;
+  }
+  .pos-cell input:focus{border-color:var(--a1)}
+  .pos-cell input::-webkit-outer-spin-button,
+  .pos-cell input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pos-cell input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .name-cell{min-width:120px}
+  .url-cell{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}
+  .group-cell{color:var(--a2);font-size:11px;white-space:nowrap}
+  .type-cell{white-space:nowrap}
+  .type-badge{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;letter-spacing:.5px}
+  .type-badge.hls{background:rgba(108,92,231,.3);color:#b3a8f7}
+  .type-badge.mp4{background:rgba(0,206,201,.16);color:#6ee7dd}
+  .type-badge.dash{background:rgba(46,204,113,.18);color:#7be3a6}
+  .type-badge.flv{background:rgba(225,112,85,.22);color:#f2a08c}
+  .type-badge.ts{background:rgba(253,203,110,.2);color:#fdcb6e}
+  .type-badge.webm{background:rgba(116,185,255,.2);color:#93c5fd}
+  .type-badge.oth{background:rgba(255,255,255,.1);color:var(--dim)}
+  .ad-mark{font-size:10px;color:var(--warn);background:rgba(225,112,85,.15);padding:1px 6px;border-radius:4px;margin-left:5px;white-space:nowrap;font-weight:700}
+  .ad-type-mark{font-size:10px;color:#6ee7dd;background:rgba(0,206,201,.14);padding:1px 6px;border-radius:4px;margin-left:4px;white-space:nowrap;font-weight:700}
+  .ad-sec-mark{font-size:10px;color:#93c5fd;background:rgba(116,185,255,.16);padding:1px 6px;border-radius:4px;margin-left:4px;white-space:nowrap;font-weight:700}
+  .ad-link-mark{font-size:10px;cursor:help;margin-left:4px;white-space:nowrap;color:#93c5fd;background:rgba(116,185,255,.15);padding:1px 6px;border-radius:4px;font-weight:700}
+  .act-cell{white-space:nowrap;text-align:right}
+  .act-btn{
+    background:none;border:0;color:var(--dim);cursor:pointer;padding:4px 6px;border-radius:5px;
+    font-size:14px;line-height:1;
+  }
+  .act-btn:hover{background:rgba(255,255,255,.08);color:var(--txt)}
+  .act-btn.danger:hover{color:var(--warn)}
+  .empty-tip{padding:40px;text-align:center;color:var(--dim);font-size:12.5px;line-height:2}
+
+  tr.folder-row td{padding:0;border-bottom:1px solid var(--line);background:rgba(255,255,255,.045)}
+  tr.folder-row:hover td{background:rgba(255,255,255,.07)}
+  tr.folder-row.sub td{background:rgba(255,255,255,.025)}
+  tr.folder-row.sub:hover td{background:rgba(255,255,255,.05)}
+  .folder-cell{cursor:pointer;user-select:none}
+  .folder-cell.d1{padding-left:10px !important}
+  .folder-cell.d2{padding-left:32px !important}
+  .frow{display:flex;align-items:center;gap:7px;padding:8px 11px}
+  .frow .caret{width:12px;text-align:center;color:var(--dim);font-size:10px}
+  .frow .ficon{font-size:14px}
+  .frow b{font-size:12.5px}
+  .fcnt{font-size:10px;color:var(--a2);background:rgba(0,206,201,.1);padding:1px 7px;border-radius:99px;font-weight:600}
+  .pg-btn{
+    background:var(--win3);border:1px solid var(--line);color:var(--dim);
+    border-radius:5px;min-width:20px;height:19px;font-size:11px;cursor:pointer;line-height:1;padding:0 4px;
+  }
+  .pg-btn:hover{color:#fff;border-color:var(--line2)}
+  tr.d1 td.name-cell{padding-left:32px}
+  tr.d2 td.name-cell{padding-left:54px}
+
+  /* ===== 排序 ===== */
+  .drag-handle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:18px;height:22px;border-radius:4px;color:var(--dim);
+    cursor:grab;user-select:none;font-size:11px;line-height:1;
+    letter-spacing:-1px;transition:.15s;
+  }
+  .drag-handle:hover{background:rgba(108,92,231,.18);color:var(--a1)}
+  .drag-handle:active{cursor:grabbing}
+  tr.dragging{opacity:.35}
+  tr.drop-above td{box-shadow:inset 0 2px 0 var(--a1)}
+  tr.drop-below td{box-shadow:inset 0 -2px 0 var(--a1)}
+  .pg-btn.sort-btn{min-width:18px;padding:0 3px;font-weight:700;color:var(--a2)}
+  .pg-btn.sort-btn:hover{color:var(--a1);border-color:var(--a1)}
+
+  .modal-back{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(4,6,10,.72);backdrop-filter:blur(4px)}
+  .modal-back.on{display:flex}
+  .modal{width:min(92vw,580px);max-height:84vh;display:flex;flex-direction:column;background:var(--win2);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .m-head{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .m-head .ht{font-size:14.5px;font-weight:700;flex:1}
+  .m-close{width:28px;height:28px;border-radius:7px;border:0;background:var(--win3);color:var(--dim);cursor:pointer;font-size:14px}
+  .m-close:hover{color:#fff}
+  .m-body{padding:16px 18px;overflow-y:auto}
+  .m-body textarea{
+    width:100%;min-height:160px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;
+    color:var(--a2);padding:10px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace;outline:none;
+    white-space:pre;resize:vertical;
+  }
+  .url-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:10px 12px;font-size:12.5px;outline:none;font-family:inherit}
+  .m-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .hint{font-size:11px;color:var(--dim);margin-top:10px;line-height:1.8}
+
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,10px);z-index:300;background:rgba(20,24,34,.96);color:#fff;border:1px solid var(--line2);padding:9px 17px;border-radius:9px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;max-width:86vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .status{display:flex;gap:14px;padding:10px 14px;background:var(--win2);border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+  .status .sep{flex:1}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="titlebar">
+    <div class="tb-logo"><span class="dot"></span>艾看 · 播放列表管理</div>
+    <div class="tb-title" id="statTitle">共 0 个视频 · 0 个分组 · 保存于 —</div>
+    <button class="tb-btn" onclick="openModal('import')">📥 导入</button>
+    <button class="tb-btn" onclick="preview()">👁 预览播放</button>
+    <button class="tb-btn primary" onclick="openModal('export')">📤 导出 JSON</button>
+  </div>
+
+  <div class="main">
+
+    <div class="panel form-left">
+      <h2 id="formTitle">➕ 添加视频 <span class="badge">新增</span></h2>
+      <form id="videoForm" autocomplete="off">
+        <input type="hidden" id="editId" value="">
+        <div class="field">
+          <label>视频名称 *</label>
+          <input id="fName" type="text" placeholder="例如：央视新闻 HD" required>
+        </div>
+        <div class="field">
+          <label>视频地址 *</label>
+          <textarea id="fUrl" placeholder="https://example.com/video.m3u8" required></textarea>
+          <div class="hint">支持 .m3u8 / .mpd / .flv / .ts / .mp4 / .webm 直链</div>
+        </div>
+        <div class="field">
+          <label>前置广告地址（可选）</label>
+          <textarea id="fAdUrl" placeholder="留空则不播广告&#10;图片：https://example.com/ad.jpg&#10;视频：https://example.com/ad.mp4" style="min-height:56px"></textarea>
+          <div class="hint">支持图片（jpg/png/gif/webp/svg）与视频（mp4/webm/ogv 等）；后缀无法识别时将按视频处理</div>
+        </div>
+        <div class="field">
+          <label>广告跳转链接（可选）</label>
+          <input id="fAdLink" type="text" placeholder="https://example.com/promo">
+          <div class="hint">填写后，广告播放/展示期间点击画面跳转到该地址（新窗口打开）</div>
+        </div>
+        <div class="field">
+          <label>图片广告展示时长（秒，可选）</label>
+          <input id="fAdImgSec" type="number" min="1" max="60" step="1" placeholder="默认 8 秒">
+          <div class="hint">仅对图片广告生效；留空默认 8 秒，范围 1-60</div>
+        </div>
+        <div class="field">
+          <label>所属分组</label>
+          <input id="fGroup" type="text" placeholder="输入或选择现有分组" list="groupList">
+          <datalist id="groupList"></datalist>
+        </div>
+        <div class="field">
+          <label>子分类（可选，构成三级目录）</label>
+          <input id="fSub" type="text" placeholder="留空则归入分组顶级">
+        </div>
+        <div class="field">
+          <label>图标（可选）</label>
+          <input id="fIcon" type="text" placeholder="📡 或 🎬">
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn" id="submitBtn">添加</button>
+          <button type="button" class="btn ghost" onclick="resetForm()">清空</button>
+        </div>
+      </form>
+      <div class="field" style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)">
+        <label>分组快捷管理</label>
+        <div id="groupQuick" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      </div>
+    </div>
+
+    <div class="panel panel-right">
+      <h2>📋 列表管理 <span class="badge" id="cntBadge">0 项</span></h2>
+
+      <div class="group-head">
+        <select id="filterGroup" onchange="onFilterChange()">
+          <option value="">全部分组</option>
+        </select>
+        <input id="searchBox" type="text" placeholder="搜索名称 / 地址…" oninput="debounceRender()">
+        <button class="tb-btn mini" onclick="expandAll()">⤵ 展开</button>
+        <button class="tb-btn mini" onclick="collapseAll()">⤴ 收起</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:56px" title="分类内序号，每个分类从 1 开始">序号</th>
+              <th>名称</th>
+              <th>地址</th>
+              <th>子分类</th>
+              <th>类型</th>
+              <th style="text-align:right">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty-tip" id="emptyTip" hidden></div>
+      </div>
+      <div class="hint">💡 分组行 / 子分类行右侧的 <b style="color:var(--a2)">⋮⋮</b> 可拖拽排序，<b style="color:var(--a2)">↑ ↓</b> 单步上下移（手机端用按钮）；顺序自动保存，导出 JSON / 预览播放时生效。搜索时禁用排序。</div>
+    </div>
+  </div>
+
+  <div class="status">
+    <span id="stLocal">本地缓存：—</span>
+    <span id="stSync">BroadcastChannel：待同步</span>
+    <span class="sep"></span>
+    <span id="stSrc">来源：手动创建</span>
+  </div>
+</div>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <div class="m-head">
+      <span class="ht" id="modalTitle">导出</span>
+      <button class="m-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="m-body" id="modalBody"></div>
+    <div class="m-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jattr=s=>String(s||'')
+  .replace(/\\/g,'\\\\').replace(/\r/g,'\\r').replace(/\n/g,'\\n')
+  .replace(/'/g,"\\'")
+  .replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let toastT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+
+const LS_KEY='qy_admin_list';
+const TREE_KEY='qy_admin_tree';
+let list={ updated:'', items:[], folderIcons:{}, catOrder:[], subOrder:{} };
+
+let bc=null;
+try{bc=new BroadcastChannel('qy_playlist_sync')}catch(e){}
+
+function notifyPlayer(){if(bc)try{bc.postMessage({type:'playlist-updated',count:list.items.length})}catch(e){}}
+
+// ===== 同步顺序数组与 items 的一致性（遍历所有分组，修复子分类顺序不登记的问题） =====
+function syncOrder(){
+  const curGroups=new Set((list.items||[]).map(v=>v.group||'未分组'));
+  let ord=(list.catOrder||[]).filter(g=>curGroups.has(g));
+  const newG=[...curGroups].filter(g=>!ord.includes(g));
+  ord=[...newG.reverse(),...ord];
+  list.catOrder=ord;
+  const newSub={};
+  curGroups.forEach(g=>{
+    const curSubs=new Set((list.items||[]).filter(v=>(v.group||'未分组')===g&&v.sub).map(v=>v.sub));
+    if(!curSubs.size)return;
+    let arr=((list.subOrder||{})[g]||[]).filter(s=>curSubs.has(s));
+    const ns=[...curSubs].filter(s=>!arr.includes(s));
+    arr=[...ns.reverse(),...arr];
+    newSub[g]=arr;
+  });
+  list.subOrder=newSub;
+}
+
+function save(){
+  syncOrder();
+  list.updated=new Date().toLocaleString('zh-CN');
+  localStorage.setItem(LS_KEY, JSON.stringify(list));
+  try{localStorage.setItem('qy_preview_list', JSON.stringify(exportJSON()))}catch(e){}
+  render();updateStatus();
+  notifyPlayer();
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(LS_KEY));
+    if(d&&Array.isArray(d.items)){
+      list=d;
+      if(!list.folderIcons)list.folderIcons={};
+      if(!list.catOrder)list.catOrder=[];
+      if(!list.subOrder)list.subOrder={};
+    }
+  }catch(e){}
+  syncOrder();
+}
+
+let expanded=new Set();
+let subExp=new Set();
+
+function saveTreeState(){try{localStorage.setItem(TREE_KEY,JSON.stringify({expanded:[...expanded],subExp:[...subExp]}))}catch(e){}}
+function loadTreeState(){
+  try{
+    const d=JSON.parse(localStorage.getItem(TREE_KEY));
+    if(d){expanded=new Set(d.expanded||[]);subExp=new Set(d.subExp||[])}
+  }catch(e){}
+}
+
+const catKeyOf=v=>JSON.stringify([v.group||'未分组',v.sub||'']);
+let posMap=new Map();
+let catCnt=new Map();
+function rebuildPos(){
+  posMap=new Map();catCnt=new Map();
+  (list.items||[]).forEach(v=>{
+    const k=catKeyOf(v);
+    const n=(catCnt.get(k)||0)+1;
+    catCnt.set(k,n);
+    posMap.set(v.id,n);
+  });
+}
+
+function typeOf(url){
+  const u=String(url).toLowerCase().split('?')[0].split('#')[0];
+  if(/\.m3u8?$/.test(u)) return 'hls';
+  if(/\.mpd$/.test(u)) return 'dash';
+  if(/\.flv$/.test(u)) return 'flv';
+  if(/\.(ts|m2ts|mts)$/.test(u)) return 'ts';
+  if(/\.(mp4|m4v|mov|mkv|avi|3gp)$/.test(u)) return 'mp4';
+  if(/\.(webm|ogv|ogg)$/.test(u)) return 'webm';
+  return 'oth';
+}
+function typeLabel(t){
+  return ({hls:'M3U8',dash:'DASH',flv:'FLV',ts:'TS',mp4:'MP4',webm:'WEBM'})[t]||'URL';
+}
+function adKindOf(adUrl){
+  const u=String(adUrl||'').toLowerCase().split('?')[0].split('#')[0];
+  if(/\.(jpe?g|png|gif|webp|avif|svg|bmp|ico)$/.test(u)) return 'image';
+  return 'video';
+}
+
+let renderT=null;
+function debounceRender(){clearTimeout(renderT);renderT=setTimeout(render,150)}
+
+function filterBy(g){ if(g)expanded.add(g); $('filterGroup').value=g; saveTreeState(); render(); }
+function onFilterChange(){
+  const g=$('filterGroup').value;
+  if(g)expanded.add(g);
+  saveTreeState();render();
+}
+function expandAll(){
+  (list.items||[]).forEach(v=>expanded.add(v.group||'未分组'));
+  (list.items||[]).forEach(v=>{ if(v.sub)subExp.add('S::'+(v.group||'未分组')+'::'+v.sub) });
+  const fg=$('filterGroup').value; if(fg)expanded.add(fg);
+  saveTreeState();render();
+}
+function collapseAll(){ expanded.clear(); subExp.clear(); saveTreeState(); render(); }
+function toggleFolder(key){
+  if(key.startsWith('S::')){
+    subExp.has(key)?subExp.delete(key):subExp.add(key);
+  }else{
+    const g=key.slice(3);
+    expanded.has(g)?expanded.delete(g):expanded.add(g);
+  }
+  saveTreeState();render();
+}
+
+function renameFolder(e,key){
+  if(e)e.stopPropagation();
+  const isSub=key.startsWith('S::');
+  const parts=key.split('::');
+  const g=parts[1];
+  const cur=isSub?parts.slice(2).join('::'):g;
+  const label=isSub?`子分类「${cur}」（分组：${g}）`:`分组「${cur}」`;
+  const nn=(prompt(`将${label}重命名为：`,cur)||'').trim();
+  if(!nn)return;
+  if(nn===cur)return;
+
+  let merge=false;
+  if(isSub){
+    merge=list.items.some(v=>(v.group||'未分组')===g && v.sub===nn);
+    if(merge && !confirm(`分组「${g}」下已存在子分类「${nn}」，确定合并？`))return;
+  }else{
+    merge=list.items.some(v=>(v.group||'未分组')===nn);
+    if(merge && !confirm(`已存在分组「${nn}」，确定将「${cur}」合并进去？`))return;
+  }
+
+  let changed=0;
+  list.items.forEach(v=>{
+    if(isSub){
+      if((v.group||'未分组')===g && v.sub===cur){ v.sub=nn; changed++; }
+    }else{
+      if((v.group||'未分组')===cur){ v.group=nn; changed++; }
+    }
+  });
+
+  if(isSub){
+    const o='S::'+g+'::'+cur, n='S::'+g+'::'+nn;
+    if(subExp.has(o)){subExp.delete(o);subExp.add(n)}
+    if(list.folderIcons&&list.folderIcons[o]){list.folderIcons[n]=list.folderIcons[o];delete list.folderIcons[o]}
+    // 同步子分类顺序键
+    if(!list.subOrder)list.subOrder={};
+    const arr=list.subOrder[g]||[];
+    const i=arr.indexOf(cur);
+    if(i>=0)arr[i]=nn;
+    list.subOrder[g]=arr;
+  }else{
+    if(expanded.has(cur)){expanded.delete(cur);expanded.add(nn)}
+    subExp=new Set([...subExp].map(k=>{
+      const p='S::'+cur+'::';
+      return k.startsWith(p)?'S::'+nn+'::'+k.slice(p.length):k;
+    }));
+    if(list.folderIcons){
+      const oi='G::'+cur, ni='G::'+nn;
+      if(list.folderIcons[oi]){list.folderIcons[ni]=list.folderIcons[oi];delete list.folderIcons[oi]}
+      const p='S::'+cur+'::';
+      Object.keys(list.folderIcons).forEach(k=>{
+        if(k.startsWith(p)){list.folderIcons['S::'+nn+'::'+k.slice(p.length)]=list.folderIcons[k];delete list.folderIcons[k]}
+      });
+    }
+    // 同步大类顺序与该分组的子分类顺序键
+    const oi2=(list.catOrder||[]).indexOf(cur);
+    if(oi2>=0)list.catOrder[oi2]=nn;
+    if(list.subOrder&&list.subOrder[cur]){
+      list.subOrder[nn]=list.subOrder[cur];
+      delete list.subOrder[cur];
+    }
+  }
+
+  saveTreeState();
+  save();
+  toast(`已重命名（${changed} 条）${merge?'，已合并':''}`);
+}
+
+function getFolderIcon(key,open){
+  const c=(list.folderIcons||{})[key];
+  if(c)return c;
+  return key.startsWith('S::')?'📂':(open?'📂':'📁');
+}
+function editFolderIcon(e,key){
+  if(e)e.stopPropagation();
+  if(!list.folderIcons)list.folderIcons={};
+  const cur=list.folderIcons[key]||'';
+  const r=prompt('输入文件夹图标（emoji 或文字），留空确认恢复默认：',cur);
+  if(r===null)return;
+  const v=r.trim();
+  if(!v)delete list.folderIcons[key];
+  else list.folderIcons[key]=v;
+  save();
+  toast(v?'图标已设置':'图标已恢复默认');
+}
+
+function buildTree(rows){
+  const order=[],map=new Map();
+  rows.forEach(v=>{
+    const g=v.group||'未分组';
+    if(!map.has(g)){map.set(g,{direct:[],subs:new Map(),subOrder:[]});order.push(g)}
+    const node=map.get(g);
+    const s=v.sub||'';
+    if(!s){node.direct.push(v);return}
+    if(!node.subs.has(s)){node.subs.set(s,[]);node.subOrder.push(s)}
+    node.subs.get(s).push(v);
+  });
+  // 按保存的顺序排序大类
+  const catOrd=list.catOrder||[];
+  const rankOf=g=>{const i=catOrd.indexOf(g);return i<0?1e4+order.indexOf(g):i};
+  order.sort((a,b)=>rankOf(a)-rankOf(b));
+  // 按保存的顺序排序每个分组下的子分类
+  order.forEach(g=>{
+    const node=map.get(g);
+    const subOrd=(list.subOrder||{})[g]||[];
+    const rk=s=>{const i=subOrd.indexOf(s);return i<0?1e4+node.subOrder.indexOf(s):i};
+    node.subOrder.sort((a,b)=>rk(a)-rk(b));
+  });
+  return {order,map};
+}
+
+function folderRowHTML(key,name,count,open,depth,canSort){
+  const icon=getFolderIcon(key,open);
+  const sortUI=canSort?`
+      <span class="drag-handle" draggable="true" title="拖动排序">⋮⋮</span>
+      <button class="pg-btn sort-btn" data-nudge="-1" title="上移">↑</button>
+      <button class="pg-btn sort-btn" data-nudge="1" title="下移">↓</button>`:'';
+  return `<td colspan="6" class="folder-cell d${depth}" onclick="toggleFolder('${jattr(key)}')">
+    <div class="frow">
+      <span class="caret">${open?'▾':'▸'}</span>
+      <span class="ficon" style="cursor:pointer" ondblclick="editFolderIcon(event,'${jattr(key)}')" title="双击设置图标">${esc(icon)}</span>
+      <b ondblclick="renameFolder(event,'${jattr(key)}')" title="双击重命名">${esc(name)}</b>
+      <span class="fcnt">${count} 项</span>
+      ${sortUI}
+      <button class="pg-btn" onclick="renameFolder(event,'${jattr(key)}')" title="重命名">✎</button>
+      <button class="pg-btn" onclick="editFolderIcon(event,'${jattr(key)}')" title="设置图标">🎨</button>
+    </div>
+  </td>`;
+}
+
+function makeItemRow(v,depth){
+  const t=typeOf(v.url);
+  const tr=document.createElement('tr');
+  tr.dataset.id=v.id;
+  tr.className='d'+depth;
+  const adK=v.adUrl?adKindOf(v.adUrl):'';
+  const adSecTag=(v.adUrl&&adK==='image'&&v.adImgSec)?`<span class="ad-sec-mark">${v.adImgSec}s</span>`:'';
+  const pos=posMap.get(v.id)||1;
+  const cnt=catCnt.get(catKeyOf(v))||1;
+  tr.innerHTML=`
+    <td class="pos-cell"><input type="number" class="pos-input" min="1" max="${cnt}" value="${pos}" title="本分类内序号；输入目标序号（1=本分类最前），回车或失焦生效"></td>
+    <td class="name-cell">${esc(v.name)}${v.adUrl?`<span class="ad-mark">AD</span><span class="ad-type-mark">${adK==='image'?'IMG':'VID'}</span>${adSecTag}`:''}${v.adLink?`<span class="ad-link-mark" title="点击广告跳转：${esc(v.adLink)}">🔗</span>`:''}</td>
+    <td class="url-cell" title="${esc(v.url)}">${esc(v.url)}</td>
+    <td class="group-cell">${v.sub?esc(v.sub):'<span style="color:var(--dim)">—</span>'}</td>
+    <td class="type-cell"><span class="type-badge ${t}">${typeLabel(t)}</span></td>
+    <td class="act-cell">
+      <button class="act-btn" onclick="editItem('${v.id}')" title="编辑">✏</button>
+      <button class="act-btn danger" onclick="delItem('${v.id}')" title="删除">✕</button>
+    </td>`;
+  const inp=tr.querySelector('.pos-input');
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();e.target.blur();}
+  });
+  inp.addEventListener('change',e=>{ moveItem(v.id,e.target.value); });
+  return tr;
+}
+
+function render(){
+  rebuildPos();
+  const tbody=$('tbody'), empty=$('emptyTip');
+  const fg=$('filterGroup').value, q=$('searchBox').value.trim().toLowerCase();
+
+  let rows=(list.items||[]).filter(v=>{
+    if(fg && (v.group||'')!==fg) return false;
+    if(q && !((v.name||'')+' '+(v.url||'')+' '+(v.adUrl||'')+' '+(v.adLink||'')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if(!(list.items||[]).length){
+    tbody.innerHTML='';empty.hidden=false;
+    empty.innerHTML='列表为空<br>从左侧表单添加，或点击「导入」加载已有列表';
+    return;
+  }
+  if(!rows.length){
+    tbody.innerHTML='';empty.hidden=false;
+    empty.innerHTML='没有匹配的视频（搜索/筛选条件下）';
+    return;
+  }
+  empty.hidden=true;
+
+  if(fg)expanded.add(fg);
+  const autoAll=!!q;
+  const canSortCat=!q&&!fg;
+  const canSortSub=!q;
+  const tree=buildTree(rows);
+  tbody.innerHTML='';
+
+  tree.order.forEach(g=>{
+    const node=tree.map.get(g);
+    const gKey='G::'+g;
+    const units=[];
+    node.subOrder.forEach(s=>units.push({t:'sub',s}));
+    node.direct.forEach(v=>units.push({t:'item',v}));
+    const open=autoAll||expanded.has(g);
+    const totalCount=node.direct.length+node.subOrder.reduce((n,s)=>n+node.subs.get(s).length,0);
+
+    const trG=document.createElement('tr');
+    trG.className='folder-row';
+    trG.dataset.dragType='cat';
+    trG.dataset.dragKey=g;
+    trG.innerHTML=folderRowHTML(gKey,g,totalCount,open,1,canSortCat);
+    tbody.appendChild(trG);
+    if(!open)return;
+
+    units.forEach(u=>{
+      if(u.t==='item'){ tbody.appendChild(makeItemRow(u.v,1)); return; }
+      const sKey='S::'+g+'::'+u.s;
+      const arr=node.subs.get(u.s);
+      const sopen=autoAll||subExp.has(sKey);
+      const trS=document.createElement('tr');
+      trS.className='folder-row sub';
+      trS.dataset.dragType='sub';
+      trS.dataset.dragKey=u.s;
+      trS.dataset.dragGroup=g;
+      trS.innerHTML=folderRowHTML(sKey,u.s,arr.length,sopen,2,canSortSub);
+      tbody.appendChild(trS);
+      if(!sopen)return;
+      arr.forEach(v=>tbody.appendChild(makeItemRow(v,2)));
+    });
+  });
+
+  // ===== 绑定排序事件 =====
+  tbody.querySelectorAll('.sort-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const row=btn.closest('tr.folder-row');
+      if(!row)return;
+      const key=row.dataset.dragType==='cat'
+        ?('G::'+row.dataset.dragKey)
+        :('S::'+row.dataset.dragGroup+'::'+row.dataset.dragKey);
+      nudge(key,parseInt(btn.dataset.nudge,10));
+    });
+  });
+  tbody.querySelectorAll('.drag-handle').forEach(h=>{
+    h.addEventListener('dragstart',e=>{
+      const row=h.closest('tr.folder-row');
+      if(!row)return;
+      dragData={type:row.dataset.dragType,key:row.dataset.dragKey,group:row.dataset.dragGroup||''};
+      row.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move';
+      try{e.dataTransfer.setData('text/plain',dragData.key)}catch(_){}
+    });
+    h.addEventListener('dragend',()=>{
+      document.querySelectorAll('tr.dragging').forEach(el=>el.classList.remove('dragging'));
+      clearDropMarks();
+      dragData=null;
+    });
+  });
+}
+
+function updateStatus(){
+  const groups=new Set((list.items||[]).map(v=>v.group||'未分组'));
+  $('statTitle').textContent=`共 ${list.items.length} 个视频 · ${groups.size} 个分组 · 保存于 ${list.updated||'—'}`;
+  $('cntBadge').textContent=`${list.items.length} 项`;
+
+  // 按保存的顺序排列分组下拉与快捷按钮
+  const ord=(list.catOrder||[]).filter(g=>groups.has(g));
+  [...groups].forEach(g=>{if(!ord.includes(g))ord.push(g)});
+  const cur=$('filterGroup').value;
+  const opts=ord.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
+  $('filterGroup').innerHTML=`<option value="">全部分组</option>${opts}`;
+  if(cur&&groups.has(cur))$('filterGroup').value=cur;
+  else $('filterGroup').value='';
+  $('groupList').innerHTML=ord.map(g=>`<option value="${esc(g)}">`).join('');
+
+  $('groupQuick').innerHTML=ord.map(g=>
+    `<button class="tb-btn" style="height:24px;font-size:11px" data-g="${esc(g)}" onclick="filterBy(this.dataset.g)">${esc(getFolderIcon('G::'+g,false))} ${esc(g)}</button>`
+  ).join('') || '<span style="color:var(--dim);font-size:11px">暂无分组</span>';
+
+  $('stLocal').textContent=`本地缓存：${list.items.length} 项 · ${list.updated||'—'}`;
+  $('stSync').textContent=bc?'BroadcastChannel：已就绪':'BroadcastChannel：不支持';
+}
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7) }
+
+$('videoForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('fName').value.trim(), url=$('fUrl').value.trim(),
+        adUrl=$('fAdUrl').value.trim(), adLink=$('fAdLink').value.trim();
+  let adImgSec=$('fAdImgSec').value.trim();
+  if(!name||!url) return toast('名称与地址必填');
+  if(!/^https?:\/\//i.test(url)) return toast('视频地址须以 http(s):// 开头');
+  if(adUrl && !/^https?:\/\//i.test(adUrl)) return toast('广告地址须以 http(s):// 开头');
+  if(adLink && !/^https?:\/\//i.test(adLink)) return toast('广告跳转链接须以 http(s):// 开头');
+  if(adImgSec){
+    adImgSec=parseInt(adImgSec,10);
+    if(isNaN(adImgSec)||adImgSec<1||adImgSec>60) return toast('图片广告时长须为 1-60 的整数（秒）');
+  }else adImgSec=null;
+  const editId=$('editId').value;
+  const data={ name, url, adUrl, adLink, adImgSec, group:$('fGroup').value.trim(), sub:$('fSub').value.trim(), icon:$('fIcon').value.trim() };
+  if(editId){
+    const i=list.items.findIndex(v=>v.id===editId);
+    if(i>=0){ list.items[i]={...list.items[i],...data}; toast('已更新') }
+    resetForm();
+  }else{
+    list.items.unshift({ id:uid(), ...data });
+    toast('已添加（显示在本分类最前）');
+    $('fName').value=''; $('fUrl').value=''; $('fAdUrl').value=''; $('fAdLink').value=''; $('fAdImgSec').value='';
+    if(data.group)expanded.add(data.group);
+    if(data.sub)subExp.add('S::'+(data.group||'未分组')+'::'+data.sub);
+    saveTreeState();
+  }
+  save();
+});
+
+function editItem(id){
+  const v=list.items.find(x=>x.id===id); if(!v)return;
+  $('editId').value=id;
+  $('fName').value=v.name||''; $('fUrl').value=v.url||'';
+  $('fAdUrl').value=v.adUrl||''; $('fAdLink').value=v.adLink||'';
+  $('fAdImgSec').value=v.adImgSec||'';
+  $('fGroup').value=v.group||''; $('fSub').value=v.sub||''; $('fIcon').value=v.icon||'';
+  $('formTitle').innerHTML='✏ 编辑视频 <span class="badge">编辑中</span>';
+  $('submitBtn').textContent='保存修改';
+  document.querySelectorAll('#tbody tr').forEach(tr=>tr.classList.toggle('editing',tr.dataset.id===id));
+  document.querySelector('.form-left').scrollIntoView({behavior:'smooth'});
+}
+
+function resetForm(){
+  $('videoForm').reset(); $('editId').value='';
+  $('formTitle').innerHTML='➕ 添加视频 <span class="badge">新增</span>';
+  $('submitBtn').textContent='添加';
+  document.querySelectorAll('#tbody tr').forEach(tr=>tr.classList.remove('editing'));
+}
+
+function delItem(id){
+  const v=list.items.find(x=>x.id===id);
+  if(!v || !confirm(`确定删除「${v.name}」？`))return;
+  list.items=list.items.filter(x=>x.id!==id);
+  save();toast('已删除');
+}
+
+function moveItem(id,posInput){
+  const items=list.items||[];
+  let pos=parseInt(posInput,10);
+  const from=items.findIndex(x=>x.id===id);
+  if(isNaN(pos)||from<0){render();return}
+  const k=catKeyOf(items[from]);
+  const members=items.filter(x=>catKeyOf(x)===k);
+  pos=Math.min(members.length,Math.max(1,pos));
+  const fromLocal=members.findIndex(x=>x.id===id)+1;
+  if(pos===fromLocal){render();return}
+  const it=items.splice(from,1)[0];
+  const rest=items.filter(x=>catKeyOf(x)===k);
+  const insertAt=pos>rest.length?(rest.length?items.indexOf(rest[rest.length-1])+1:from):items.indexOf(rest[pos-1]);
+  items.splice(insertAt,0,it);
+  save();
+  toast(`已将「${it.name}」移动到本分类第 ${pos} 位`);
+}
+
+// ===== 大类 / 子分类排序（ensureXXX 兜底：顺序数据缺失时先补齐再排） =====
+function ensureCatOrder(){
+  const gs=[...new Set((list.items||[]).map(v=>v.group||'未分组'))];
+  let arr=(list.catOrder||[]).filter(g=>gs.includes(g));
+  gs.forEach(g=>{ if(!arr.includes(g))arr.push(g) });
+  list.catOrder=arr;
+  return arr;
+}
+function ensureSubOrder(g){
+  const ss=[...new Set((list.items||[]).filter(v=>(v.group||'未分组')===g&&v.sub).map(v=>v.sub))];
+  let arr=((list.subOrder||{})[g]||[]).filter(s=>ss.includes(s));
+  ss.forEach(s=>{ if(!arr.includes(s))arr.push(s) });
+  if(!list.subOrder)list.subOrder={};
+  list.subOrder[g]=arr;
+  return arr;
+}
+function nudge(key,delta){
+  if(key.startsWith('S::')){
+    const parts=key.split('::');
+    const g=parts[1],s=parts.slice(2).join('::');
+    const arr=ensureSubOrder(g);
+    const i=arr.indexOf(s),j=i+delta;
+    if(i<0||j<0||j>=arr.length){render();return}
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+    save();
+  }else{
+    const g=key.slice(3);
+    const arr=ensureCatOrder();
+    const i=arr.indexOf(g),j=i+delta;
+    if(i<0||j<0||j>=arr.length){render();return}
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+    save();
+  }
+}
+function moveFolder(g,target,before){
+  const arr=ensureCatOrder();
+  const from=arr.indexOf(g);
+  if(from<0)return;
+  arr.splice(from,1);
+  let to=arr.indexOf(target);
+  if(to<0)arr.push(g);
+  else{if(!before)to++;arr.splice(to,0,g)}
+  save();
+}
+function moveSub(g,s,target,before){
+  const arr=ensureSubOrder(g);
+  const from=arr.indexOf(s);
+  if(from<0)return;
+  arr.splice(from,1);
+  let to=target?arr.indexOf(target):-1;
+  if(to<0)arr.push(s);
+  else{if(!before)to++;arr.splice(to,0,s)}
+  save();
+}
+
+// ===== 拖拽状态 =====
+let dragData=null,lastDrop=null;
+function clearDropMarks(){
+  document.querySelectorAll('tr.drop-above,tr.drop-below').forEach(el=>el.classList.remove('drop-above','drop-below'));
+  lastDrop=null;
+}
+
+function exportJSON(){
+  const catMap=new Map();
+  (list.items||[]).forEach(v=>{
+    const g=v.group||'未分组', s=v.sub||'';
+    if(!catMap.has(g)) catMap.set(g,{ direct:[], subs:new Map(), subOrder:[] });
+    const node=catMap.get(g);
+    const item={ name:v.name, url:v.url };
+    if(v.adUrl) item.adUrl=v.adUrl;
+    if(v.adLink) item.adLink=v.adLink;
+    if(v.adImgSec!=null) item.adImgSec=v.adImgSec;
+    if(s){
+      if(!node.subs.has(s)){ node.subs.set(s,[]); node.subOrder.push(s); }
+      node.subs.get(s).push(item);
+    }else node.direct.push(item);
+  });
+  const ic=list.folderIcons||{};
+  const catOrd=list.catOrder||[];
+  const rankOf=g=>{const i=catOrd.indexOf(g);return i<0?1e4+[...catMap.keys()].indexOf(g):i};
+  const sorted=[...catMap.entries()].sort((a,b)=>rankOf(a[0])-rankOf(b[0]));
+  const categories=sorted.map(([g,d])=>{
+    const subOrd=(list.subOrder||{})[g]||[];
+    const rk=s=>{const i=subOrd.indexOf(s);return i<0?1e4+d.subOrder.indexOf(s):i};
+    const sortedSubs=[...d.subs.entries()].sort((a,b)=>rk(a[0])-rk(b[0]));
+    return {
+      name:g, icon:ic['G::'+g]||'📁',
+      items:d.direct,
+      children:sortedSubs.map(([s,arr])=>({ name:s, icon:ic['S::'+g+'::'+s]||'📂', items:arr }))
+    };
+  });
+  return { updated:new Date().toISOString(), categories };
+}
+
+function openModal(mode){
+  const body=$('modalBody'), foot=$('modalFoot'), title=$('modalTitle');
+  body.innerHTML=''; foot.innerHTML='';
+
+  if(mode==='import'){
+    title.textContent='导入列表';
+    body.innerHTML=`
+      <div style="margin-bottom:14px">
+        <label style="font-size:11.5px;color:var(--dim);display:block;margin-bottom:6px">方式一：粘贴 JSON 文本或 m3u8 文本</label>
+        <textarea id="impText" placeholder='粘贴 JSON：{"categories":[...]}&#10;或 m3u8 文本：#EXTM3U&#10;#EXTINF:-1 group-title="分组" ad-url="广告地址(图片/视频)" ad-link="跳转链接" ad-img-sec="8",频道名&#10;http://...' style="min-height:130px"></textarea>
+        <button class="btn ghost" style="margin-top:8px;width:100%" onclick="parseImport()">解析并导入</button>
+      </div>
+      <div style="margin-bottom:14px;padding-top:14px;border-top:1px dashed var(--line)">
+        <label style="font-size:11.5px;color:var(--dim);display:block;margin-bottom:6px">方式二：远程 URL（JSON 或 m3u8）</label>
+        <input class="url-input" id="impUrl" placeholder="https://example.com/playlist.json 或 .m3u8">
+        <button class="btn ghost" style="margin-top:8px;width:100%" onclick="fetchImport()">拉取并导入</button>
+      </div>
+      <div style="padding-top:14px;border-top:1px dashed var(--line)">
+        <label style="font-size:11.5px;color:var(--dim);display:block;margin-bottom:6px">方式三：选择本地文件</label>
+        <div style="border:2px dashed var(--line2);border-radius:10px;padding:22px;text-align:center;color:var(--dim);font-size:12px;cursor:pointer" onclick="document.getElementById('impFile').click()">
+          点击选择 .json / .m3u8 / .m3u 文件
+        </div>
+        <input type="file" id="impFile" accept=".json,.m3u8,.m3u,.txt" style="display:none" onchange="fileImport(this.files[0])">
+      </div>
+      <div class="hint">导入会追加到现有列表（按 URL 去重）；如需替换，请先清空再导入。<br>广告支持图片与视频：m3u8 中 ad-url 可填图片/视频地址，ad-img-sec 指定图片展示秒数（默认 8）。</div>`;
+    foot.innerHTML=`<button class="btn ghost" onclick="clearAll()">清空现有列表</button>`;
+  }
+
+  else if(mode==='export'){
+    title.textContent='导出 JSON';
+    const json=JSON.stringify(exportJSON(),null,2);
+    body.innerHTML=`
+      <label style="font-size:11.5px;color:var(--dim);display:block;margin-bottom:6px">生成的 JSON（已按您调整的大类/子分类顺序输出）</label>
+      <textarea id="expJson" readonly style="min-height:260px">${esc(json)}</textarea>
+      <div class="hint">
+        <b style="color:var(--txt)">托管方式（任选其一）：</b><br>
+        ① <b>下载文件</b>：保存为 playlist.json，上传到 GitHub Pages / Gitee Pages / OSS / 任意静态托管<br>
+        ② <b>播放器使用</b>：托管完成后，用 index.html?list=你的JSON地址 打开<br><br>
+        含 adUrl 字段的条目，播放器会在正片前播放/展示广告；图片广告按 adImgSec（默认 8 秒）倒计时后进入正片，视频广告播完即入正片。<br>
+        含 adLink 字段的条目，广告期间点击画面跳转。<br>
+        分组的 icon 字段为自定义文件夹图标（可在列表中双击图标或点 🎨 设置）。
+      </div>`;
+    foot.innerHTML=`
+      <button class="btn ghost" onclick="copyJson()">复制到剪贴板</button>
+      <button class="btn ghost" onclick="downloadJson()">下载 .json</button>`;
+  }
+
+  $('modalBack').classList.add('on');
+}
+function closeModal(){$('modalBack').classList.remove('on')}
+
+function normalizeAdFields(v){
+  const out={};
+  if(v.adUrl&&/^https?:\/\//i.test(v.adUrl)) out.adUrl=v.adUrl;
+  if(v.adLink&&/^https?:\/\//i.test(v.adLink)) out.adLink=v.adLink;
+  let s=v.adImgSec;
+  if(s!=null&&s!==''){
+    s=parseInt(s,10);
+    if(!isNaN(s)&&s>=1&&s<=60) out.adImgSec=s;
+  }
+  return out;
+}
+
+function mergeItems(arr,source){
+  const seen=new Set(list.items.map(v=>v.url));
+  let add=0,skip=0;
+  arr.forEach(v=>{
+    if(!v.url||!/^https?:\/\//i.test(v.url)){skip++;return}
+    if(seen.has(v.url)){skip++;return}
+    list.items.push({ id:uid(), name:v.name||v.url.split('/').pop()||'未命名', url:v.url, ...normalizeAdFields(v), group:v.group||source||'', sub:v.sub||'', icon:v.icon||'' });
+    seen.add(v.url);add++;
+  });
+  save();
+  toast(`导入完成：新增 ${add}${skip?`，跳过重复/无效 ${skip}`:''}`);
+}
+
+function parseAny(text,sourceHint){
+  text=String(text).trim();
+  if(!text)throw new Error('内容为空');
+  if(text[0]==='{'||text[0]==='['){
+    const j=JSON.parse(text);
+    if(Array.isArray(j.categories)){
+      const out=[];
+      j.categories.forEach(c=>{
+        (c.items||[]).forEach(v=>out.push({...v,group:c.name}));
+        (c.children||[]).forEach(s=>(s.items||[]).forEach(v=>out.push({...v,group:c.name,sub:s.name})));
+      });
+      return out;
+    }
+    if(Array.isArray(j)) return j.map(x=>({name:x.name||x.title||x.channel,url:x.url||x.src||'',...normalizeAdFields(x)}));
+    if(Array.isArray(j.items)) return j.items.map(x=>({name:x.name||x.title||x.channel,url:x.url||x.src||'',...normalizeAdFields(x),group:x.group||'',sub:x.sub||''}));
+    throw new Error('无法识别的 JSON 结构');
+  }
+  if(/#EXTM3U/i.test(text)){
+    const lines=text.split(/\r?\n/),out=[];
+    for(let i=0;i<lines.length;i++){
+      if(lines[i].indexOf('#EXTINF')!==0)continue;
+      const nameM=lines[i].match(/,\s*(.+)$/);
+      const grpM=lines[i].match(/group-title="([^"]*)"/);
+      const adM=lines[i].match(/ad-url="([^"]*)"/);
+      const adLkM=lines[i].match(/ad-link="([^"]*)"/);
+      const adSecM=lines[i].match(/ad-img-sec="([^"]*)"/);
+      const url=(lines[i+1]||'').trim();
+      if(url&&!url.startsWith('#')){
+        out.push({
+          name:(nameM&&nameM[1]||'未命名').trim(),
+          url,
+          adUrl:(adM&&adM[1]||'').trim(),
+          adLink:(adLkM&&adLkM[1]||'').trim(),
+          adImgSec:(adSecM&&adSecM[1]||'').trim()||null,
+          group:(grpM&&grpM[1]||sourceHint||'导入分组').trim()
+        });
+      }
+    }
+    return out;
+  }
+  throw new Error('既不是 JSON 也不是 M3U8');
+}
+
+function parseImport(){
+  try{ mergeItems(parseAny($('impText').value), ''); closeModal(); }
+  catch(e){ toast('解析失败：'+e.message) }
+}
+async function fetchImport(){
+  const url=$('impUrl').value.trim();
+  if(!url)return toast('请填写 URL');
+  try{
+    const r=await fetch(url,{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const t=await r.text();
+    const host=new URL(url).hostname;
+    mergeItems(parseAny(t,host),host);
+    $('stSrc').textContent='来源：'+host;
+    closeModal();
+  }catch(e){ toast('拉取失败：'+e.message+'（检查 CORS）') }
+}
+function fileImport(f){
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{ mergeItems(parseAny(r.result,f.name),f.name); closeModal(); }
+    catch(e){ toast('解析失败：'+e.message) }
+  };
+  r.readAsText(f);
+}
+function clearAll(){
+  if(!confirm('确定清空全部条目？此操作不可撤销'))return;
+  list.items=[];list.folderIcons={};
+  list.catOrder=[];list.subOrder={};
+  expanded.clear();subExp.clear();
+  saveTreeState();save();toast('已清空');
+}
+
+function copyJson(){
+  const ta=$('expJson');ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(ta.value).catch(()=>{});
+  toast('已复制到剪贴板');
+}
+function downloadJson(){
+  const blob=new Blob([JSON.stringify(exportJSON(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='playlist.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('已下载 playlist.json');
+}
+
+function preview(){
+  try{localStorage.setItem('qy_preview_list',JSON.stringify(exportJSON()))}catch(e){}
+  if(bc)try{bc.postMessage({type:'preview-open'})}catch(e){}
+  window.open('index.html?from=preview','_blank');
+}
+
+const params=new URLSearchParams(location.search);
+if(params.get('list')){
+  fetch(params.get('list'),{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw 0;return r.text()})
+    .then(t=>{
+      try{
+        const arr=parseAny(t,'');
+        list={ updated:new Date().toLocaleString('zh-CN'), items:arr.map(v=>({id:uid(),...v})), folderIcons:{}, catOrder:[], subOrder:{} };
+        save();
+        $('stSrc').textContent='来源：'+new URL(params.get('list')).hostname;
+        toast('已加载远程列表，可编辑后导出');
+      }catch(e){ toast('远程列表解析失败') }
+    })
+    .catch(()=>toast('远程列表加载失败（CORS）'));
+}
+
+loadTreeState();
+load();render();updateStatus();
+if(bc)bc.onmessage=e=>{
+  if(e.data&&e.data.type==='playlist-updated'){load();render()}
+};
+
+// ===== tbody 拖拽监听（DOM 常驻，绑定一次） =====
+const tbodyEl=$('tbody');
+tbodyEl.addEventListener('dragover',e=>{
+  if(!dragData)return;
+  const row=e.target.closest&&e.target.closest('tr.folder-row');
+  if(!row||row.classList.contains('dragging')){clearDropMarks();return}
+  if(dragData.type==='cat'&&row.dataset.dragType!=='cat'){clearDropMarks();return}
+  if(dragData.type==='sub'&&(row.dataset.dragType!=='sub'||row.dataset.dragGroup!==dragData.group)){clearDropMarks();return}
+  e.preventDefault();
+  e.dataTransfer.dropEffect='move';
+  const rect=row.getBoundingClientRect();
+  const before=e.clientY<rect.top+rect.height/2;
+  document.querySelectorAll('tr.drop-above,tr.drop-below').forEach(el=>el.classList.remove('drop-above','drop-below'));
+  row.classList.add(before?'drop-above':'drop-below');
+  lastDrop={row,before};
+});
+tbodyEl.addEventListener('drop',e=>{
+  e.preventDefault();
+  if(!dragData||!lastDrop){clearDropMarks();dragData=null;return}
+  const {row,before}=lastDrop;
+  if(dragData.type==='cat'&&row.dataset.dragType==='cat'){
+    moveFolder(dragData.key,row.dataset.dragKey,before);
+  }else if(dragData.type==='sub'&&row.dataset.dragType==='sub'&&row.dataset.dragGroup===dragData.group){
+    moveSub(dragData.group,dragData.key,row.dataset.dragKey,before);
+  }
+  clearDropMarks();
+  dragData=null;
+});
+// 防止拖拽文本落到页面其他区域触发浏览器默认行为
+document.addEventListener('dragover',e=>{if(dragData)e.preventDefault()});
+document.addEventListener('drop',e=>{if(dragData){e.preventDefault();clearDropMarks();dragData=null}});
+</script>
+</body>
+</html>

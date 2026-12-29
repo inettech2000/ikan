@@ -1,0 +1,1063 @@
+{
+  "updated": "2026-12-15T13:39:01.497Z",
+  "categories": [
+    {
+      "name": "电视直播",
+      "icon": "📺",
+      "items": [
+        {
+          "name": "东方卫视4K",
+          "url": "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8"
+        },
+        {
+          "name": "苏州4K",
+          "url": "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8"
+        },
+        {
+          "name": "黑龙江卫视",
+          "url": "https://idclive.hljtv.com:4430/live/hljws_own.m3u8"
+        },
+        {
+          "name": "延边卫视",
+          "url": "https://srs.iyb983.cn:443/video/CYS/index.m3u8"
+        },
+        {
+          "name": "人间卫视",
+          "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8"
+        },
+        {
+          "name": "苏州综合",
+          "url": "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8"
+        },
+        {
+          "name": "苏州经济",
+          "url": "https://live-auth.51kandianshi.com/szgd/csztv2.m3u8"
+        },
+        {
+          "name": "东莞新闻",
+          "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8"
+        },
+        {
+          "name": "太谷新闻",
+          "url": "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;amp;tpid=1516989100&amp;amp;type=0"
+        },
+        {
+          "name": "平遥新闻",
+          "url": "https://tntgjhjb.live.sxmty.com/live/hls/3a4585ac11ec4e1bb07b419101b370c3/baf63e2b313440c2a25d7859f9b73b05-1.m3u8?zshanxd"
+        },
+        {
+          "name": "荥经综合",
+          "url": "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8"
+        },
+        {
+          "name": "海宁综合",
+          "url": "https://p2hs.vzan.com/slowlive/317913155078575177/live.m3u8"
+        },
+        {
+          "name": "广州综合",
+          "url": "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487"
+        },
+        {
+          "name": "怀仁综合",
+          "url": "https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8"
+        },
+        {
+          "name": "古县综合",
+          "url": "https://l2fpdktp.live.sxmty.com/live/hls/e4c3b363cc4549788e2d983f403e07db/d99ce1eb686e41b9afc888110bd95aa7.m3u8?zshanxd"
+        },
+        {
+          "name": "萧山综合",
+          "url": "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8"
+        },
+        {
+          "name": "剑阁综合",
+          "url": "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel105549/playlist.m3u8"
+        },
+        {
+          "name": "CGN中文",
+          "url": "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8"
+        },
+        {
+          "name": "CGTN纪录",
+          "url": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8"
+        },
+        {
+          "name": "CGTN",
+          "url": "https://0472.org/hls/cgtn.m3u8"
+        },
+        {
+          "name": "CGTN西语",
+          "url": "https://0472.org/hls/cgtnx.m3u8"
+        },
+        {
+          "name": "CGTN阿语",
+          "url": "https://0472.org/hls/cgtna.m3u8"
+        }
+      ],
+      "children": []
+    },
+    {
+      "name": "电影频道",
+      "icon": "🎬",
+      "items": [],
+      "children": [
+        {
+          "name": "恐怖",
+          "icon": "👻",
+          "items": [
+            {
+              "name": "异形4",
+              "url": "https://play.xluuss.com/play/Ddw0J4Me/index.m3u8"
+            },
+            {
+              "name": "异形3",
+              "url": "https://play.xluuss.com/play/Xe08GzKe/index.m3u8"
+            },
+            {
+              "name": "异形2",
+              "url": "https://play.xluuss.com/play/BeXQ8OAa/index.m3u8"
+            },
+            {
+              "name": "异形：无路可退",
+              "url": "https://v.gsuus.com/play/RdGBZ90b/index.m3u8"
+            },
+            {
+              "name": "异形：收割",
+              "url": "https://svip.high25-playback.com/20240822/3256_be07cce1/2000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "异形2026",
+              "url": "https://v.fengbao11.com/video/yixing2026/652e99089cc0/index.m3u8"
+            },
+            {
+              "name": "异形：人族的统治",
+              "url": "https://play.ly166.com:65/videos/20250119/678c67a21672d95e8355ba5b/4b968f/index.m3u8"
+            },
+            {
+              "name": "异形：契约",
+              "url": "https://play.xluuss.com/play/RdGR3q8b/index.m3u8"
+            },
+            {
+              "name": "异形：夺命舰",
+              "url": "https://vv.jisuzyv.com/play/Rb4XjA1b/index.m3u8"
+            },
+            {
+              "name": "异形",
+              "url": "https://play.xluuss.com/play/Ddw0JDMe/index.m3u8"
+            },
+            {
+              "name": "潜伏6",
+              "url": "https://play.xluuss.com/play/dPNYBGWa/index.m3u8"
+            },
+            {
+              "name": "独自赴死",
+              "url": "https://v.gsuus.com/play/mep4Pz2e/index.m3u8"
+            },
+            {
+              "name": "下水道的美人鱼",
+              "url": "https://vip.lz-cdn.com/20220908/32105_62d3c74b/1000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "人性本兽",
+              "url": "https://v.gsuus.com/play/hls/e0R94xGb/index.m3u8"
+            },
+            {
+              "name": "僵尸",
+              "url": "https://play.xluuss.com/play/rb2PqveW/index.m3u8"
+            },
+            {
+              "name": "恐怖蜡像馆",
+              "url": "https://play.xluuss.com/play/nelRg9jb/index.m3u8"
+            },
+            {
+              "name": "万能钥匙",
+              "url": "https://play.xluuss.com/play/mepRy1bM/index.m3u8"
+            },
+            {
+              "name": "解除好友2：暗网",
+              "url": "https://play.xluuss.com/play/BeXQ0n5a/index.m3u8"
+            },
+            {
+              "name": "电锯惊魂",
+              "url": "https://play.xluuss.com/play/erkkWpWa/index.m3u8"
+            },
+            {
+              "name": "闪灵",
+              "url": "https://v.gsuus.com/play/hls/wdLvGgaj/index.m3u8"
+            },
+            {
+              "name": "招魂",
+              "url": "https://play.xluuss.com/play/9b6zORbE/index.m3u8"
+            },
+            {
+              "name": "死寂",
+              "url": "https://play.xluuss.com/play/DdwkKmd1/index.m3u8"
+            },
+            {
+              "name": "寂静岭",
+              "url": "https://play.xluuss.com/play/qaQ0Jqen/index.m3u8"
+            },
+            {
+              "name": "潜伏",
+              "url": "https://vip.dytt-kan.com/20250827/5108_4eff0720/3000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "昆池岩",
+              "url": "https://v.gsuus.com/play/9av8jXdG/index.m3u8"
+            },
+            {
+              "name": "小丑回魂",
+              "url": "https://play.xluuss.com/play/1aMQOvQa/index.m3u8"
+            },
+            {
+              "name": "死神来了",
+              "url": "https://play.xluuss.com/play/Xe099Vax/index.m3u8"
+            },
+            {
+              "name": "寂静之地",
+              "url": "https://play.xluuss.com/play/9b6xyVeE/index.m3u8"
+            },
+            {
+              "name": "遗传厄运",
+              "url": "https://bf.jisuziyuanbf.com/play/dL99mP4e/index.m3u8"
+            },
+            {
+              "name": "招魂2",
+              "url": "https://play.ly166.com:65/videos/20250119/678c67a71672d95e8355c0ac/38e3f3/index.m3u8"
+            },
+            {
+              "name": "林中小屋",
+              "url": "https://v.gsuus.com/play/hls/7e5MZRe2/index.m3u8"
+            },
+            {
+              "name": "咒怨",
+              "url": "https://v.gsuus.com/play/hls/wdLRVAaj/index.m3u8"
+            },
+            {
+              "name": "幻影凶间",
+              "url": "https://play.xluuss.com/play/BeX65Gkb/index.m3u8"
+            },
+            {
+              "name": "无名女尸",
+              "url": "https://v.gsuus.com/play/hls/e739Om1e/index.m3u8"
+            },
+            {
+              "name": "电锯惊魂2",
+              "url": "https://play.xluuss.com/play/Ddwy6Ja1/index.m3u8"
+            },
+            {
+              "name": "隐形人",
+              "url": "https://play.xluuss.com/play/mepY631a/index.m3u8"
+            },
+            {
+              "name": "午夜凶铃",
+              "url": "https://vip.lz-cdn3.com/20221027/15179_2751602e/1200k/hls/mixed.m3u8"
+            },
+            {
+              "name": "潜伏2",
+              "url": "https://play.xluuss.com/play/BeXWpmdy/index.m3u8"
+            },
+            {
+              "name": "孤儿怨",
+              "url": "https://play.xluuss.com/play/DdwKK8d1/index.m3u8"
+            },
+            {
+              "name": "黑暗侵袭",
+              "url": "https://cdn6.vipzyk-video.com/20220819/10925_ab1cad0a/1000k/hls/mixed.m3u8"
+            }
+          ]
+        },
+        {
+          "name": "动作",
+          "icon": "🦾",
+          "items": [
+            {
+              "name": "寒战1994",
+              "url": "https://v.gsuus.com/play/bW6Q9kva/index.m3u8"
+            },
+            {
+              "name": "镖人：风起大漠",
+              "url": "https://vv.jisuzyv.com/play/bqxQprka/index.m3u8"
+            },
+            {
+              "name": "让子弹飞",
+              "url": "https://play.xluuss.com/play/9b68nOze/index.m3u8"
+            },
+            {
+              "name": "火柴盒大电影",
+              "url": "https://v.gsuus.com/play/hls/aOYZQzLd/index.m3u8"
+            },
+            {
+              "name": "战狼2",
+              "url": "https://play.xluuss.com/play/1aMVO5bW/index.m3u8"
+            },
+            {
+              "name": "这个杀手不太冷",
+              "url": "https://play.xluuss.com/play/1aM87mOe/index.m3u8"
+            },
+            {
+              "name": "棋盘斩",
+              "url": "https://vv.jisuzyv.com/play/rb2VkMNb/index.m3u8"
+            },
+            {
+              "name": "红海行动",
+              "url": "https://play.xluuss.com/play/RdGJp8bD/index.m3u8"
+            },
+            {
+              "name": "湄公河行动",
+              "url": "https://play.xluuss.com/play/qaQ0G7en/index.m3u8"
+            },
+            {
+              "name": "王牌特工：特工学院",
+              "url": "https://play.xluuss.com/play/DdwEOga1/index.m3u8"
+            },
+            {
+              "name": "碟中谍6：全面瓦解",
+              "url": "https://play.xluuss.com/play/9b6x1LeE/index.m3u8"
+            },
+            {
+              "name": "史密斯夫妇",
+              "url": "https://play.xluuss.com/play/DdwVwy1b/index.m3u8"
+            },
+            {
+              "name": "碟中谍4",
+              "url": "https://play.xluuss.com/play/mepoAXdM/index.m3u8"
+            },
+            {
+              "name": "加勒比海盗",
+              "url": "https://play.xluuss.com/play/rb28DjeW/index.m3u8"
+            },
+            {
+              "name": "谍影重重",
+              "url": "https://play.xluuss.com/play/nelkoJdK/index.m3u8"
+            },
+            {
+              "name": "疯狂的麦克斯4：狂暴之路",
+              "url": "https://play.xluuss.com/play/RdGZ7QbD/index.m3u8"
+            },
+            {
+              "name": "一代宗师",
+              "url": "https://play.xluuss.com/play/nelMmlaK/index.m3u8"
+            },
+            {
+              "name": "谍影重重3",
+              "url": "https://play.xluuss.com/play/BeXXOley/index.m3u8"
+            },
+            {
+              "name": "拆弹专家2",
+              "url": "https://play.xluuss.com/play/DdwzpXb1/index.m3u8"
+            },
+            {
+              "name": "十二生肖",
+              "url": "https://play.xluuss.com/play/qaQOwMdn/index.m3u8"
+            },
+            {
+              "name": "速度与激情7",
+              "url": "https://vip.ffzy-play1.com/20221018/360_62778076/2000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "速度与激情5",
+              "url": "https://play.xluuss.com/play/DdwkAMd1/index.m3u8"
+            },
+            {
+              "name": "怒火·重案",
+              "url": "https://v.gsuus.com/play/hls/9avvrLaG/index.m3u8"
+            },
+            {
+              "name": "杀死比尔",
+              "url": "https://bf.jisuziyuanbf.com/play/dL99RjWe/index.m3u8"
+            },
+            {
+              "name": "英雄本色",
+              "url": "https://play.xluuss.com/play/nelMy7aK/index.m3u8"
+            },
+            {
+              "name": "叶问",
+              "url": "https://v.gsuus.com/play/hls/kazKWK2b/index.m3u8"
+            },
+            {
+              "name": "邪不压正",
+              "url": "https://play.xluuss.com/play/Xe0AlGax/index.m3u8"
+            },
+            {
+              "name": "绣春刀",
+              "url": "https://play.xluuss.com/play/mep8D2Ve/index.m3u8"
+            },
+            {
+              "name": "谍影重重2",
+              "url": "https://play.xluuss.com/play/1aMylRaW/index.m3u8"
+            },
+            {
+              "name": "速度与激情8",
+              "url": "https://play.xluuss.com/play/DdwkXrd1/index.m3u8"
+            },
+            {
+              "name": "刺杀小说家",
+              "url": "https://play.xluuss.com/play/9aAo3zdv/index.m3u8"
+            },
+            {
+              "name": "绣春刀II：修罗战场",
+              "url": "https://play.xluuss.com/play/RdGQwJaD/index.m3u8"
+            },
+            {
+              "name": "人之怒",
+              "url": "https://play.xluuss.com/play/Xe07xLdx/index.m3u8"
+            },
+            {
+              "name": "泰坦尼克号",
+              "url": "https://hn.bfvvs.com/play/vbmvV1Ed/index.m3u8"
+            }
+          ]
+        },
+        {
+          "name": "喜剧",
+          "icon": "🤡",
+          "items": [
+            {
+              "name": "什么意思夫妇",
+              "url": "https://vv.jisuzyv.com/play/axkoQ6re/index.m3u8"
+            },
+            {
+              "name": "欢迎来龙餐馆",
+              "url": "https://v.gsuus.com/play/egJ7N2kd/index.m3u8"
+            },
+            {
+              "name": "功夫女足",
+              "url": "https://vv.jisuzyv.com/play/aM817nAe/index.m3u8"
+            },
+            {
+              "name": "西虹市首富",
+              "url": "https://play.xluuss.com/play/rb2wAKdW/index.m3u8"
+            },
+            {
+              "name": "布达佩斯大饭店",
+              "url": "https://play.xluuss.com/play/nelOqrdK/index.m3u8"
+            },
+            {
+              "name": "抓娃娃",
+              "url": "https://bfikuncdn.com/20240927/cISIvsh7/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "三傻大闹宝莱坞",
+              "url": "https://play.xluuss.com/play/BeXW9ody/index.m3u8"
+            },
+            {
+              "name": "九品芝麻官",
+              "url": "https://play.xluuss.com/play/mepZKQ2b/index.m3u8"
+            },
+            {
+              "name": "西游降魔篇",
+              "url": "https://play.xluuss.com/play/9b6YlOaE/index.m3u8"
+            },
+            {
+              "name": "我和我的家乡",
+              "url": "https://v.gsuus.com/play/mbk0XNdz/index.m3u8"
+            },
+            {
+              "name": "驴得水",
+              "url": "https://play.xluuss.com/play/Xe0ZM3bx/index.m3u8"
+            },
+            {
+              "name": "乘风破浪",
+              "url": "https://play.xluuss.com/play/9aA2X3bv/index.m3u8"
+            },
+            {
+              "name": "一出好戏",
+              "url": "https://play.xluuss.com/play/Ddw89ze1/index.m3u8"
+            },
+            {
+              "name": "你好，李焕英",
+              "url": "https://play.xluuss.com/play/9aAZllbv/index.m3u8"
+            },
+            {
+              "name": "大话西游之月光宝盒",
+              "url": "https://v.gsuus.com/play/hls/Pe98VZdL/index.m3u8"
+            },
+            {
+              "name": "大话西游之大圣娶亲",
+              "url": "https://ukzy.ukubf3.com/20220402/EIraiUdB/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "年会不能停！2",
+              "url": "https://vv.jisuzyv.com/play/epYzzqVa/index.m3u8"
+            },
+            {
+              "name": "唐伯虎点秋香",
+              "url": "https://play.xluuss.com/play/9b6Jq0Lb/index.m3u8"
+            },
+            {
+              "name": "功夫",
+              "url": "https://play.xluuss.com/play/nelXB7eK/index.m3u8"
+            },
+            {
+              "name": "夏洛特烦恼",
+              "url": "https://play.xluuss.com/play/Ddwqlwa1/index.m3u8"
+            },
+            {
+              "name": "冒牌天神",
+              "url": "https://bfikuncdn.com/20221002/ZjnqVINV/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "唐人街探案3",
+              "url": "https://v.gsuus.com/play/hls/oeEl3Dkd/index.m3u8"
+            },
+            {
+              "name": "小鬼当家",
+              "url": "https://play.xluuss.com/play/nel3ArdK/index.m3u8"
+            },
+            {
+              "name": "绿皮书",
+              "url": "https://play.xluuss.com/play/BeXPmvey/index.m3u8"
+            },
+            {
+              "name": "人再囧途之泰囧",
+              "url": "https://play.xluuss.com/play/Ddw0lre1/index.m3u8"
+            },
+            {
+              "name": "唐人街探案2",
+              "url": "https://play.xluuss.com/play/9b60ELeE/index.m3u8"
+            },
+            {
+              "name": "触不可及",
+              "url": "https://v.gsuus.com/play/hls/NbWB1gay/index.m3u8"
+            },
+            {
+              "name": "喜剧之王",
+              "url": "https://s2.bfzycdn.com/video/xijuzhiwang1999/HD%E5%9B%BD%E8%AF%AD/index.m3u8"
+            },
+            {
+              "name": "飞驰人生",
+              "url": "https://play.xluuss.com/play/DdwZ1mb1/index.m3u8"
+            },
+            {
+              "name": "羞羞的铁拳",
+              "url": "https://play.xluuss.com/play/nelxy2Me/index.m3u8"
+            },
+            {
+              "name": "神偷奶爸",
+              "url": "https://v.gsuus.com/play/hls/4oeElkd0/index.m3u8"
+            },
+            {
+              "name": "唐人街探案",
+              "url": "https://play.xluuss.com/play/BeXD6Age/index.m3u8"
+            },
+            {
+              "name": "无名之辈",
+              "url": "https://play.xluuss.com/play/RdGwxQdD/index.m3u8"
+            },
+            {
+              "name": "美人鱼",
+              "url": "https://v.gsuus.com/play/hls/Qe1pBv0d/index.m3u8"
+            },
+            {
+              "name": "人在囧途",
+              "url": "https://play.xluuss.com/play/Xe0R5J3b/index.m3u8"
+            },
+            {
+              "name": "疯狂的石头",
+              "url": "https://vod.360zyx.vip/20250210/18l1dJXs/392kb/hls/index.m3u8"
+            },
+            {
+              "name": "射雕英雄传之东成西就",
+              "url": "https://play.xluuss.com/play/RdG9E8aD/index.m3u8"
+            },
+            {
+              "name": "疯狂的外星人",
+              "url": "https://play.xluuss.com/play/nelYV01a/index.m3u8"
+            }
+          ]
+        },
+        {
+          "name": "动画",
+          "icon": "🐾",
+          "items": [
+            {
+              "name": "名侦探柯南：高速公路的堕天使",
+              "url": "https://v6.ppqrrs.com/wjv6/202611/24/GMpXG384tp91/video/1000k_720/hls/index.m3u8"
+            },
+            {
+              "name": "去你的岛",
+              "url": "https://play.xluuss.com/play/erkg14Wa/index.m3u8"
+            },
+            {
+              "name": "八仙",
+              "url": "https://play.xluuss.com/play/e1wY0Z0b/index.m3u8"
+            },
+            {
+              "name": "千与千寻",
+              "url": "https://play.xluuss.com/play/1aM8ZZRe/index.m3u8"
+            },
+            {
+              "name": "新神榜：杨戬",
+              "url": "https://v.gsuus.com/play/hls/7e5R7zqa/index.m3u8"
+            },
+            {
+              "name": "哪吒之魔童降世",
+              "url": "https://play.xluuss.com/play/penWJw7a/index.m3u8"
+            },
+            {
+              "name": "白蛇：缘起",
+              "url": "https://play.xluuss.com/play/dyPPoWEb/index.m3u8"
+            },
+            {
+              "name": "姜子牙",
+              "url": "https://play.xluuss.com/play/rb2QoWaW/index.m3u8"
+            },
+            {
+              "name": "机器人总动员",
+              "url": "https://vv.jisuzyv.com/play/9avx6qmd/index.m3u8"
+            },
+            {
+              "name": "超能陆战队",
+              "url": "https://play.xluuss.com/play/Qe1QlKRe/index.m3u8"
+            },
+            {
+              "name": "疯狂动物城",
+              "url": "https://v.gsuus.com/play/hls/e1w1v73b/index.m3u8"
+            },
+            {
+              "name": "疯狂原始人",
+              "url": "https://play.xluuss.com/play/1aM8mg1e/index.m3u8"
+            },
+            {
+              "name": "杀戮都市大阪篇",
+              "url": "https://bfikuncdn.com/20221010/fkUTNZb2/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "超级无敌掌门狗：企鹅的复仇",
+              "url": "https://v.gsuus.com/play/hls/RdGpJpLe/index.m3u8"
+            },
+            {
+              "name": "寻梦环游记",
+              "url": "https://play.xluuss.com/play/Xe0V5Nvb/index.m3u8"
+            },
+            {
+              "name": "你的名字",
+              "url": "https://play.xluuss.com/play/Xe0ZwGbx/index.m3u8"
+            },
+            {
+              "name": "飞屋环游记",
+              "url": "https://v.gsuus.com/play/hls/1aMGLNBd/index.m3u8"
+            },
+            {
+              "name": "狮子王",
+              "url": "https://sd7.taopianplay1.com:43333/c56b1bc09da3/HD/2024-02-04/1/967da48a467d/e9e6df2b6fd4/playlist.m3u8"
+            },
+            {
+              "name": "天空之城",
+              "url": "https://v.gsuus.com/play/hls/Qe1jOpRa/index.m3u8"
+            },
+            {
+              "name": "驯龙高手",
+              "url": "https://cdn2.vipzyk-video.com/20220429/16934_6ecf6489/1000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "心灵奇旅",
+              "url": "https://play.xluuss.com/play/RdG6Ez8b/index.m3u8"
+            },
+            {
+              "name": "头脑特工队",
+              "url": "https://v.gsuus.com/play/hls/kaz6KWma/index.m3u8"
+            },
+            {
+              "name": "冰雪奇缘",
+              "url": "https://cdn5.vipzyk-video.com/20220528/20743_febafb42/1000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "大鱼海棠",
+              "url": "https://v.gsuus.com/play/hls/xbojZgAa/index.m3u8"
+            },
+            {
+              "name": "怪兽电力公司",
+              "url": "https://vip.dytt-live.com/20250408/3805_98cac9d3/3000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "冰川时代",
+              "url": "https://vv.jisuzyv.com/play/BeXWyWgd/index.m3u8"
+            },
+            {
+              "name": "西游记之大圣归来",
+              "url": "https://v.gsuus.com/play/hls/Qe1wj1Pb/index.m3u8"
+            },
+            {
+              "name": "功夫熊猫",
+              "url": "https://play.xluuss.com/play/qaQxylen/index.m3u8"
+            },
+            {
+              "name": "无敌破坏王",
+              "url": "https://play.xluuss.com/play/RdGvM3Jb/index.m3u8"
+            },
+            {
+              "name": "玩具总动员3",
+              "url": "https://v.gsuus.com/play/hls/mbkR6K6a/index.m3u8"
+            },
+            {
+              "name": "神偷奶爸2",
+              "url": "https://play.xluuss.com/play/rb2k6Bzd/index.m3u8"
+            },
+            {
+              "name": "功夫熊猫2",
+              "url": "https://vv.jisuzyv.com/play/0dNAnvNb/index.m3u8"
+            },
+            {
+              "name": "大闹天宫",
+              "url": "https://v.gsuus.com/play/hls/Ddw13Jma/index.m3u8"
+            },
+            {
+              "name": "冰雪奇缘2",
+              "url": "https://play.xluuss.com/play/1aM8xkme/index.m3u8"
+            },
+            {
+              "name": "功夫熊猫3",
+              "url": "https://v.gsuus.com/play/hls/vbmxX80a/index.m3u8"
+            },
+            {
+              "name": "海底总动员",
+              "url": "https://sd7.taopianplay1.com:43333/c56b1bc09da3/HD/2023-12-16/1/c35a51b6628f/25ba8c8d6ee6/playlist.m3u8"
+            }
+          ]
+        },
+        {
+          "name": "科幻",
+          "icon": "👽",
+          "items": [
+            {
+              "name": "希望",
+              "url": "https://play.xluuss.com/play/av2YQ8La/index.m3u8"
+            },
+            {
+              "name": "铁甲钢拳",
+              "url": "https://play.jisuzyv.com/play/zbq8357a/index.m3u8"
+            },
+            {
+              "name": "哈利·波特与凤凰社",
+              "url": "https://play.jisuzyv.com/play/Le3JMArd/index.m3u8"
+            },
+            {
+              "name": "流浪地球",
+              "url": "https://play.xluuss.com/play/9b612QaE/index.m3u8"
+            },
+            {
+              "name": "星际穿越",
+              "url": "https://play.xluuss.com/play/1aM51maW/index.m3u8"
+            },
+            {
+              "name": "蜘蛛侠：崭新之日",
+              "url": "https://play.xluuss.com/play/azpnLAmd/index.m3u8"
+            },
+            {
+              "name": "时间规划局",
+              "url": "https://play.jisuzyv.com/play/0dNjzgmd/index.m3u8"
+            },
+            {
+              "name": "神秘博士：普世欢腾",
+              "url": "https://v.gsuus.com/play/hls/BeXNPlvb/index.m3u8"
+            },
+            {
+              "name": "盗梦空间",
+              "url": "https://play.xluuss.com/play/rb2qGAaW/index.m3u8"
+            },
+            {
+              "name": "永恒族",
+              "url": "https://bfikuncdn.com/20230118/yWLLkEst/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "阿凡达",
+              "url": "https://play.xluuss.com/play/6dBlk8Qa/index.m3u8"
+            },
+            {
+              "name": "头号玩家",
+              "url": "https://play.xluuss.com/play/BeXX6wle/index.m3u8"
+            },
+            {
+              "name": "康斯坦丁",
+              "url": "https://bfikuncdn.com/20221108/LciE3Fc0/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "地狱男爵",
+              "url": "https://bfikuncdn.com/20221003/jOEY8SuU/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "地狱男爵：歪曲人",
+              "url": "https://play.jisuzyv.com/play/QeZjoBEe/index.m3u8"
+            },
+            {
+              "name": "地狱男爵2：黄金军团",
+              "url": "https://play.jisuzyv.com/play/xe77APye/index.m3u8"
+            },
+            {
+              "name": "地狱男爵：血皇后崛起",
+              "url": "https://play.jisuzyv.com/play/7axjQPzd/index.m3u8"
+            },
+            {
+              "name": "钢铁侠3",
+              "url": "https://cdn6.vipzyk-video.com/20220719/5089_bbf29d0e/1000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "源代码",
+              "url": "https://play.xluuss.com/play/9aA8j1ev/index.m3u8"
+            },
+            {
+              "name": "黑客帝国",
+              "url": "https://vip.lzcdn2.com/20220321/184_c1e1ee38/1200k/hls/mixed.m3u8"
+            },
+            {
+              "name": "复仇者联盟4：终局之战",
+              "url": "https://vv.jisuzyv.com/play/0dNX3Z6a/index.m3u8"
+            },
+            {
+              "name": "火星救援",
+              "url": "https://play.xluuss.com/play/qaQ7KLdn/index.m3u8"
+            },
+            {
+              "name": "蝙蝠侠：黑暗骑士",
+              "url": "https://play.xluuss.com/play/RdGWw7dD/index.m3u8"
+            },
+            {
+              "name": "毒液：致命守护者",
+              "url": "https://play.xluuss.com/play/nelW3JdK/index.m3u8"
+            },
+            {
+              "name": "第七子：降魔之战",
+              "url": "https://v.gsuus.com/play/hls/Pe91NZeL/index.m3u8"
+            },
+            {
+              "name": "复仇者联盟3：无限战争",
+              "url": "https://play.ly166.com:65/videos/20250118/678bc9ba073e785ea6fde402/3ag8eg/index.m3u8"
+            },
+            {
+              "name": "沙丘",
+              "url": "https://play.hhuus.com/play/wdLEPNpe/index.m3u8"
+            },
+            {
+              "name": "信条",
+              "url": "https://v.gsuus.com/play/hls/oeE5m0e0/index.m3u8"
+            },
+            {
+              "name": "超体",
+              "url": "https://v.gsuus.com/play/hls/xboJRAag/index.m3u8"
+            },
+            {
+              "name": "阿丽塔：战斗天使",
+              "url": "https://play.xluuss.com/play/BeXD0jle/index.m3u8"
+            },
+            {
+              "name": "第九区",
+              "url": "https://play.xluuss.com/play/RdGZ65bD/index.m3u8"
+            },
+            {
+              "name": "钢铁侠",
+              "url": "https://play.xluuss.com/play/Xe0Yqvax/index.m3u8"
+            },
+            {
+              "name": "环太平洋",
+              "url": "https://v.gsuus.com/play/hls/ZdPZwK4a/index.m3u8"
+            },
+            {
+              "name": "银翼杀手2049",
+              "url": "https://v.gsuus.com/play/hls/Qe1rLmqa/index.m3u8"
+            },
+            {
+              "name": "明日边缘",
+              "url": "https://play.xluuss.com/play/1aMgNQdW/index.m3u8"
+            },
+            {
+              "name": "降临",
+              "url": "https://play.xluuss.com/play/9aAXLBev/index.m3u8"
+            },
+            {
+              "name": "人工智能",
+              "url": "https://play.hhuus.com/play/1aMNn0Pb/index.m3u8"
+            },
+            {
+              "name": "变形金刚",
+              "url": "https://v.gsuus.com/play/hls/oeErB3Ka/index.m3u8"
+            },
+            {
+              "name": "楚门的世界",
+              "url": "https://play.xluuss.com/play/mepYgmNa/index.m3u8"
+            },
+            {
+              "name": "普罗米修斯",
+              "url": "https://play.xluuss.com/play/Ddw0Jz1e/index.m3u8"
+            },
+            {
+              "name": "银河护卫队",
+              "url": "https://play.xluuss.com/play/qaQWKRZd/index.m3u8"
+            },
+            {
+              "name": "失控玩家",
+              "url": "https://play.xluuss.com/play/nel1wMaK/index.m3u8"
+            },
+            {
+              "name": "猩球崛起",
+              "url": "https://play.xluuss.com/play/w9aAPzev/index.m3u8"
+            },
+            {
+              "name": "地心引力",
+              "url": "https://play.xluuss.com/play/9b6xvleE/index.m3u8"
+            },
+            {
+              "name": "黑客帝国3：矩阵革命",
+              "url": "https://vip.dytt-luck.com/20250814/16361_dc2f35f7/3000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "2001太空漫游",
+              "url": "https://play.xluuss.com/play/Xe0VRWNb/index.m3u8"
+            },
+            {
+              "name": "黑客帝国2：重装上阵",
+              "url": "https://vip.lzcdn2.com/20220321/187_5c4b1be8/1200k/hls/mixed.m3u8"
+            },
+            {
+              "name": "流浪地球2",
+              "url": "https://v.gsuus.com/play/hls/Le3Gjnre/index.m3u8"
+            },
+            {
+              "name": "蜘蛛侠：英雄远征",
+              "url": "https://play.xluuss.com/play/mepY601a/index.m3u8"
+            },
+            {
+              "name": "复仇者联盟2：奥创纪元",
+              "url": "https://v.gsuus.com/play/hls/xboQDBeg/index.m3u8"
+            },
+            {
+              "name": "X战警：逆转未来",
+              "url": "https://v.gsuus.com/play/hls/xbo7ZNbg/index.m3u8"
+            },
+            {
+              "name": "变形金刚2",
+              "url": "https://v.gsuus.com/play/hls/6dBlykna/index.m3u8"
+            },
+            {
+              "name": "钢铁侠2",
+              "url": "https://play.xluuss.com/play/DdwVpwb1/index.m3u8"
+            },
+            {
+              "name": "湮灭",
+              "url": "https://play.xluuss.com/play/1aMzOGbW/index.m3u8"
+            },
+            {
+              "name": "银河护卫队2",
+              "url": "https://play.xluuss.com/play/qaQ0y19e/index.m3u8"
+            },
+            {
+              "name": "E.T.外星人",
+              "url": "https://v.gsuus.com/play/hls/NbW6Ljva/index.m3u8"
+            },
+            {
+              "name": "终结者2：审判日",
+              "url": "https://v.gsuus.com/play/hls/l9avlrdG/index.m3u8"
+            },
+            {
+              "name": "蜘蛛侠：平行宇宙",
+              "url": "https://play.xluuss.com/play/nelYVnla/index.m3u8"
+            },
+            {
+              "name": "黑衣人",
+              "url": "https://play.xluuss.com/play/BeXLJley/index.m3u8"
+            },
+            {
+              "name": "美国队长2",
+              "url": "https://play.xluuss.com/play/rb2W7AdW/index.m3u8"
+            },
+            {
+              "name": "惊奇队长",
+              "url": "https://play.xluuss.com/play/1aMZGAbW/index.m3u8"
+            },
+            {
+              "name": "雪国列车",
+              "url": "https://play.xluuss.com/play/nelMDgaK/index.m3u8"
+            },
+            {
+              "name": "月球",
+              "url": "https://play.hhuus.com/play/penPLMpb/index.m3u8"
+            },
+            {
+              "name": "我，机器人",
+              "url": "https://bfikuncdn.com/20221108/yQ5AHcNn/2000kb/hls/index.m3u8"
+            },
+            {
+              "name": "侏罗纪世界",
+              "url": "https://play.xluuss.com/play/xbo3z5Bb/index.m3u8"
+            },
+            {
+              "name": "X战警：第一战",
+              "url": "https://v.gsuus.com/play/hls/oeERXma0/index.m3u8"
+            },
+            {
+              "name": "蚁人",
+              "url": "https://play.xluuss.com/play/qaQAwLan/index.m3u8"
+            },
+            {
+              "name": "变形金刚3",
+              "url": "https://play.xluuss.com/play/rb2zELPb/index.m3u8"
+            },
+            {
+              "name": "海王",
+              "url": "https://play.xluuss.com/play/BeXDl5ke/index.m3u8"
+            },
+            {
+              "name": "海王2",
+              "url": "https://play.jisuzyv.com/play/kaz8kQ2d/index.m3u8"
+            },
+            {
+              "name": "蚁人2：黄蜂女现身",
+              "url": "https://play.xluuss.com/play/rb2G5NdW/index.m3u8"
+            },
+            {
+              "name": "银翼杀手",
+              "url": "https://v.gsuus.com/play/hls/NbW7DBJb/index.m3u8"
+            },
+            {
+              "name": "独立日",
+              "url": "https://play.xluuss.com/play/kaz9ljZe/index.m3u8"
+            },
+            {
+              "name": "大黄蜂",
+              "url": "https://play.xluuss.com/play/nel6rgbK/index.m3u8"
+            },
+            {
+              "name": "美国队长",
+              "url": "https://play.xluuss.com/play/1aM1J1aW/index.m3u8"
+            },
+            {
+              "name": "蜘蛛侠",
+              "url": "https://cdn.yzzy30-play.com/20260928/59548_6f86f127/3000k/hls/mixed.m3u8"
+            },
+            {
+              "name": "黑衣人3",
+              "url": "https://v.gsuus.com/play/hls/Pe9108eL/index.m3u8"
+            },
+            {
+              "name": "黑豹",
+              "url": "https://play.xluuss.com/play/RdGWGQdD/index.m3u8"
+            },
+            {
+              "name": "黑豹2",
+              "url": "https://play.jisuzyv.com/play/xe7VPVGd/index.m3u8"
+            },
+            {
+              "name": "侏罗纪公园",
+              "url": "https://vip1.lz-cdn1.com/20220518/6131_3da3fd81/1200k/hls/mixed.m3u8"
+            },
+            {
+              "name": "美国队长3",
+              "url": "https://play.xluuss.com/play/DdwrKXb1/index.m3u8"
+            }
+          ]
+        },
+        {
+          "name": "其他",
+          "icon": "🕶",
+          "items": [
+            {
+              "name": "我是谁：没有绝对安全的系统",
+              "url": "https://play.xluuss.com/play/DdwnZwb1/index.m3u8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
